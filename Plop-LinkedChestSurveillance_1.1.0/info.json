@@ -1,0 +1,9 @@
+{
+  "name": "Plop-LinkedChestSurveillance",
+  "version": "1.1.0",
+  "title": "Linked Chest Surveillance",
+  "author": "Plopanol",
+  "factorio_version": "2.1",
+  "description": "Moniteur en forme de lampe : emet signal-green quand le contenu surveille augmente, signal-red quand il diminue.",
+  "dependencies": ["base", "? LinkedChestAndPipe"]
+}

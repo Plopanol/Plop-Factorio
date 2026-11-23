@@ -1,0 +1,9 @@
+{
+  "name": "Plop-BlueprintAutoIcons",
+  "version": "1.1.0",
+  "title": "Blueprint Auto Icons",
+  "author": "Plopanol",
+  "factorio_version": "2.1",
+  "description": "A la creation d'un blueprint, remplace les icones par defaut par les produits des recettes des machines selectionnees, produits finaux en premier.",
+  "dependencies": ["base"]
+}

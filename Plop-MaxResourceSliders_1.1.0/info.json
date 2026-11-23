@@ -1,0 +1,9 @@
+{
+  "name": "Plop-MaxResourceSliders",
+  "version": "1.1.0",
+  "title": "Max Resource Sliders",
+  "author": "Plopanol",
+  "factorio_version": "2.1",
+  "description": "Force la frequence, la taille et la richesse des ressources sur toutes les planetes, avec des pourcentages configurables dans les options du mod.",
+  "dependencies": ["base", "? space-age"]
+}
