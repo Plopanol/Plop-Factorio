@@ -1,6 +1,6 @@
 # TASK-004 — Créer le mod Plop-Gare-Logistique
 
-- **Statut :** À valider
+- **Statut :** Terminée
 - **Priorité :** Normale
 - **Dépendances :** aucune
 - **Dernière mise à jour :** 2026-11-29
@@ -22,7 +22,7 @@ Nouveau mod `Plop-Gare-Logistique_1.0.0/`, alternative minimale à LogisticTrain
 - [x] Mod conforme à `tools/Test-Mods.ps1`, avec `README.md`, `changelog.txt` et locales `fr` et `en`.
 - [x] Chargement sans erreur avec et sans Space Age (`factorio.exe --create`).
 - [x] Cycle chargement → carburant → déchargement → attente vérifié par script (banc headless).
-- [ ] Interfaces de recette (gare, train) et cycle complet validés en jeu par l'utilisateur.
+- [x] Interfaces de recette (gare, train) et cycle complet validés en jeu par l'utilisateur.
 
 ## Validation et preuves
 
@@ -43,6 +43,8 @@ Test manuel demandé à l'utilisateur, nouvelle partie avec `Plop-Gare-Logistiqu
 5. Deux trains, une seule gare de chargement : le second attend à l'Attente.
 6. Train avec peu de charbon (moins de 50) : passe à la gare de carburant après un arrêt, puis reprend son cycle.
 7. Train avec wagon-citerne et recette eau, gares eau avec pompes : même cycle.
+
+Clôture le 2026-11-29 : test en jeu validé par l'utilisateur (« Test OK »). Contrôle complet sur l'état final : `Test-Mods` conforme (8 mods), `Test-Docs` réussi (roadmap non exécutée, profil léger), `factorio.exe --create` réussi avec et sans Space Age (code inchangé depuis). Version du mod : 1.0.0 (première version, `changelog.txt`).
 
 ## Obstacles et reprise
 
