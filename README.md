@@ -9,7 +9,7 @@ Dépôt de développement de mods Factorio 2.1 de Plopanol (`Plop-*`).
 | `Plop-LinkedChestSurveillance_1.1.0/` | Mod — moniteur de contenu de réseau de circuit (voir son README) |
 | `Plop-MaxResourceSliders_1.1.0/` | Mod — force les curseurs de ressources sur toutes les planètes (voir son README) |
 | `Plop-BlueprintAutoIcons_1.1.0/` | Mod — icônes de blueprint calculées depuis les recettes (voir son README) |
-| `Plop-Gare-Logistique_1.0.0/` | Mod — gares de chargement, déchargement, attente et carburant pilotées par une recette (voir son README) |
+| `Plop-Gare-Logistique_1.0.1/` | Mod — gares de chargement, déchargement, attente et carburant pilotées par une recette (voir son README) |
 | `Plop-Usine-Complete_1.0.0/` | Mod — usines 5×5 qui fabriquent tout objet ou fluide depuis les matières premières (voir son README) |
 | `docs/` | Documentation du projet : [référence API Factorio 2.x](docs/factorio-api.md), liens vers le wiki officiel, registres |
 | `tools/` | `Test-Mods.ps1` (contrôle des `info.json`) et outils communs (`tools/commun/`) |
@@ -51,13 +51,13 @@ Détails : [`Plop-Usine-Complete_1.0.0/README.md`](Plop-Usine-Complete_1.0.0/REA
 
 ## Plop-Gare-Logistique
 
-Logistique ferroviaire simple, alternative à LTN : gares de chargement, de déchargement, d'attente et de carburant.
+Logistique ferroviaire simple, alternative à LTN : gares de chargement, de déchargement, d'attente (facultative) et de carburant.
 
 - Une recette (objet ou fluide) sur les gares de chargement et de déchargement et sur les trains
 - Horaire écrit par le mod ; répartition par la limite de trains des gares
 - Passage automatique en gare de carburant sous un seuil réglable
 
-Détails : [`Plop-Gare-Logistique_1.0.0/README.md`](Plop-Gare-Logistique_1.0.0/README.md).
+Détails : [`Plop-Gare-Logistique_1.0.1/README.md`](Plop-Gare-Logistique_1.0.1/README.md).
 
 ## Installation d'un mod
 

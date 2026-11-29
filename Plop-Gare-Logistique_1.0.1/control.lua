@@ -80,10 +80,8 @@ local function write_train_schedule(train, recipe)
     station = station_name(recipe, UNLOAD),
     wait_conditions = { { type = "empty" } },
   })
-  schedule.add_record({
-    station = DEPOT,
-    wait_conditions = { { type = "time", ticks = WAIT_AT_DEPOT_TICKS } },
-  })
+  -- The depot is added as a temporary stop only when one exists (see on_train_changed_state),
+  -- so that a network without a depot never leaves trains stuck with no path.
   train.manual_mode = false
 end
 
@@ -196,34 +194,61 @@ local function needs_fuel(train)
   return false
 end
 
-local function has_fuel_stop(train)
+local function stop_exists(train, name)
   local stops = game.train_manager.get_train_stops({
-    station_name = FUEL,
+    station_name = name,
     surface = train.carriages[1].surface,
     force = train.carriages[1].force,
   })
   return #stops > 0
 end
 
+--- Inserts a temporary stop right after the current one, unless the schedule already
+--- holds that stop or no such stop exists.
+local function insert_temporary_stop(train, name, wait_conditions)
+  local schedule = train.get_schedule()
+  for _, record in pairs(schedule.get_records() or {}) do
+    if record.station == name then return end
+  end
+  if not stop_exists(train, name) then return end
+  schedule.add_record({
+    station = name,
+    temporary = true,
+    wait_conditions = wait_conditions,
+    index = { schedule_index = schedule.current + 1 },
+  })
+end
+
 local function on_train_changed_state(event)
   local train = event.train
   if not (train and train.valid) or train.state ~= defines.train_state.wait_station then return end
-  if not train_recipe(train) then return end
+  local recipe = train_recipe(train)
+  if not recipe then return end
   local station = train.station
-  if station and station.backer_name == FUEL then return end
-  if not needs_fuel(train) then return end
+  local name = station and station.backer_name
 
-  local schedule = train.get_schedule()
-  for _, record in pairs(schedule.get_records() or {}) do
-    if record.station == FUEL then return end
+  -- Inserted first so that the refuel stop, inserted at the same position, comes before it.
+  if name == station_name(recipe, UNLOAD) then
+    insert_temporary_stop(train, DEPOT, { { type = "time", ticks = WAIT_AT_DEPOT_TICKS } })
   end
-  if not has_fuel_stop(train) then return end
-  schedule.add_record({
-    station = FUEL,
-    temporary = true,
-    wait_conditions = { { type = "fuel_full" } },
-    index = { schedule_index = schedule.current + 1 },
-  })
+  if name ~= FUEL and needs_fuel(train) then
+    insert_temporary_stop(train, FUEL, { { type = "fuel_full" } })
+  end
+end
+
+-- Version 1.0.0 wrote a permanent depot stop, which strands trains when no depot exists.
+local function remove_permanent_depot_stops()
+  for _, train in pairs(game.train_manager.get_trains({})) do
+    if train_recipe(train) then
+      local schedule = train.get_schedule()
+      local records = schedule.get_records() or {}
+      for i = #records, 1, -1 do
+        if records[i].station == DEPOT and not records[i].temporary then
+          schedule.remove_record({ schedule_index = i })
+        end
+      end
+    end
+  end
 end
 
 -- Registration --------------------------------------------------------------------------
@@ -241,6 +266,8 @@ script.on_event(defines.events.on_entity_renamed, function(event)
   if event.by_script then return end
   normalize_stop(event.entity)
 end)
+
+script.on_configuration_changed(remove_permanent_depot_stops)
 
 script.on_event(defines.events.on_gui_opened, on_gui_opened)
 script.on_event(defines.events.on_gui_closed, on_gui_closed)

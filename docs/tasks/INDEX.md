@@ -1,6 +1,6 @@
 # Index des tâches
 
-Statuts : À cadrer, À faire, En cours, Bloquée, À valider, Terminée, Reportée, Abandonnée. La fiche fait foi. Prochain identifiant libre : TASK-005.
+Statuts : À cadrer, À faire, En cours, Bloquée, À valider, Terminée, Reportée, Abandonnée. La fiche fait foi. Prochain identifiant libre : TASK-006.
 
 ## Prochaine tâche
 
@@ -8,7 +8,9 @@ Aucune tâche planifiée.
 
 ## Actives
 
-Aucune.
+| ID | Titre | Statut | Priorité |
+|---|---|---|---|
+| [TASK-005](TASK-005-attente-optionnelle.md) | Rendre facultative la gare d'attente de Plop-Gare-Logistique | À valider | Normale |
 
 ## À faire
 
