@@ -1,0 +1,40 @@
+# Usine complète
+
+Machine 5×5 qui fabrique un objet directement à partir des matières premières : elle enchaîne elle-même toutes les étapes intermédiaires. Exemples : 5 minerais de fer donnent une barre d'acier ; 2 minerais de fer et 3 minerais de cuivre donnent 2 circuits électroniques.
+
+## Machine
+
+- 5×5, vitesse 1,25, 600 kW, 4 emplacements de modules, 4 entrées de fluide (une au milieu de chaque côté).
+- Recette : 2 machines d'assemblage 1, 10 circuits électroniques, 20 plaques de fer.
+- Débloquée avec la technologie Automatisation.
+- Graphismes de la machine d'assemblage 2 mis à l'échelle et teintés.
+
+## Recettes aplaties
+
+Au chargement du jeu (`data-final-fixes`, donc après les autres mods), le mod génère pour chaque objet une recette `plop-uc-<objet>` réservée à la machine :
+
+- **Matières premières** : produits des gisements (minerais, pierre, charbon, pétrole brut…) et fluides pompés sur une tuile (eau, lave…). Un objet qu'aucune recette utilisable ne produit (bois, poisson, fragments d'astéroïde…) est aussi traité comme brut.
+- **Choix des intermédiaires** : à chaque étape, la recette débloquée le plus tôt dans l'arbre technologique (profondeur de la technologie, 0 si disponible dès le départ) ; à égalité, celle qui porte le nom de l'objet.
+- **Exclues** : recettes cachées, à résultat aléatoire, en boucle (un produit aussi consommé), de recyclage, de remplissage et de vidage de barils.
+- **Sous-produits** perdus : seul l'objet voulu sort.
+- **Temps** : somme des temps de toutes les étapes, à vitesse 1.
+- **Lot** : le plus petit nombre d'objets qui rend toutes les quantités entières (100 au plus, une pile au plus). Par exemple, plastique : 400 pétrole brut + 9 charbon → 18 plastiques.
+- **Variante baril** `plop-uc-<objet>-barrel` : si la recette consomme des fluides et qu'ils ont tous un baril, une seconde recette les prend en barils pleins et rend les barils vides.
+- **Conditions de surface** : intersection de celles des étapes.
+- Productivité autorisée si la recette finale d'origine l'autorise.
+
+Recettes ignorées, avec leur nombre écrit dans `factorio-current.log` : plus de 4 fluides distincts (la variante baril reste générée si elle existe), une quantité supérieure à 65535, ou un objet impossible à atteindre sans boucle.
+
+## Déblocage
+
+Une recette aplatie devient disponible quand toutes les recettes de sa chaîne sont débloquées pour la force. `control.lua` le vérifie à chaque recherche terminée ou annulée, à la création ou réinitialisation d'une force et au chargement d'une partie.
+
+## Limites connues
+
+- Les objets complexes demandent de très grandes quantités et un temps très long, par exemple plusieurs heures pour un réacteur nucléaire.
+- Les réservoirs de la machine sont dimensionnés pour la plus grande quantité de fluide demandée par une recette, ce qui peut faire de gros volumes.
+- Une recette débloquée par un autre moyen qu'une technologie (script d'un autre mod) n'est prise en compte qu'à la recherche suivante.
+
+## Installation
+
+Copier le dossier `Plop-Usine-Complete_1.0.0` dans `%APPDATA%\Factorio\mods\`, ou l'y déposer sous forme de zip du même nom.

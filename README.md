@@ -9,6 +9,7 @@ Dépôt de développement de mods Factorio 2.1 de Plopanol (`Plop-*`).
 | `Plop-LinkedChestSurveillance_1.1.0/` | Mod — moniteur de contenu de réseau de circuit (voir son README) |
 | `Plop-MaxResourceSliders_1.1.0/` | Mod — force les curseurs de ressources sur toutes les planètes (voir son README) |
 | `Plop-BlueprintAutoIcons_1.1.0/` | Mod — icônes de blueprint calculées depuis les recettes (voir son README) |
+| `Plop-Usine-Complete_1.0.0/` | Mod — usine 5×5 qui fabrique tout objet depuis les matières premières (voir son README) |
 | `docs/` | Documentation du projet : [référence API Factorio 2.x](docs/factorio-api.md), liens vers le wiki officiel, registres |
 | `tools/` | `Test-Mods.ps1` (contrôle des `info.json`) et outils communs (`tools/commun/`) |
 | `AGENTS.md` | Règles de travail du dépôt (`CLAUDE.md` l'importe) |
@@ -36,6 +37,16 @@ Détails et câblage : [`Plop-LinkedChestSurveillance_1.1.0/README.md`](Plop-Lin
 - N'agit qu'à la création : un blueprint nommé ou déjà configuré garde ses icônes
 
 Détails : [`Plop-BlueprintAutoIcons_1.1.0/README.md`](Plop-BlueprintAutoIcons_1.1.0/README.md).
+
+## Plop-Usine-Complete
+
+Usine 5×5 qui fabrique n'importe quel objet directement à partir des matières premières, en enchaînant elle-même les intermédiaires (minerai de fer → barre d'acier).
+
+- Une recette « aplatie » par objet, générée au chargement, plus une variante en barils quand des fluides entrent
+- Vitesse 1,25, débloquée avec l'automatisation
+- Recette aplatie disponible quand toute sa chaîne est recherchée
+
+Détails : [`Plop-Usine-Complete_1.0.0/README.md`](Plop-Usine-Complete_1.0.0/README.md).
 
 ## Installation d'un mod
 

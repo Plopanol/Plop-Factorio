@@ -1,6 +1,6 @@
 # Index des tâches
 
-Statuts : À cadrer, À faire, En cours, Bloquée, À valider, Terminée, Reportée, Abandonnée. La fiche fait foi. Prochain identifiant libre : TASK-003.
+Statuts : À cadrer, À faire, En cours, Bloquée, À valider, Terminée, Reportée, Abandonnée. La fiche fait foi. Prochain identifiant libre : TASK-004.
 
 ## Prochaine tâche
 
@@ -8,7 +8,9 @@ Aucune tâche planifiée.
 
 ## Actives
 
-Aucune.
+| ID | Titre | Statut | Priorité |
+|---|---|---|---|
+| [TASK-003](TASK-003-plop-usine-complete.md) | Créer le mod Plop-Usine-Complete | À valider | Normale |
 
 ## À faire
 
