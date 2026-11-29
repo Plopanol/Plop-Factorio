@@ -1,0 +1,8 @@
+---------------------------------------------------------------------------------------------------
+Version: 1.0.0
+Date: 2026-11-29
+  Features:
+    - Loading, unloading, depot and refuel train stops.
+    - Item or fluid recipe on loading and unloading stops, stored in the stop name.
+    - Item or fluid recipe on trains: the mod writes the load, unload, depot schedule.
+    - Temporary refuel stop added when a locomotive runs below the fuel threshold (map setting, default 200 MJ).

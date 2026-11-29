@@ -1,0 +1,9 @@
+{
+  "name": "Plop-Gare-Logistique",
+  "version": "1.0.0",
+  "title": "Gare logistique",
+  "author": "Plopanol",
+  "factorio_version": "2.1",
+  "description": "Logistique ferroviaire simple : gares de chargement, de déchargement, d'attente et de carburant. Une recette (objet ou fluide) sur les gares et les trains suffit à faire circuler les trains.",
+  "dependencies": ["base", "? space-age"]
+}

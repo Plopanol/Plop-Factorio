@@ -1,6 +1,6 @@
 # Index des tâches
 
-Statuts : À cadrer, À faire, En cours, Bloquée, À valider, Terminée, Reportée, Abandonnée. La fiche fait foi. Prochain identifiant libre : TASK-004.
+Statuts : À cadrer, À faire, En cours, Bloquée, À valider, Terminée, Reportée, Abandonnée. La fiche fait foi. Prochain identifiant libre : TASK-005.
 
 ## Prochaine tâche
 
@@ -8,7 +8,9 @@ Aucune tâche planifiée.
 
 ## Actives
 
-Aucune.
+| ID | Titre | Statut | Priorité |
+|---|---|---|---|
+| [TASK-004](TASK-004-plop-gare-logistique.md) | Créer le mod Plop-Gare-Logistique | À valider | Normale |
 
 ## À faire
 
