@@ -1,6 +1,6 @@
 # TASK-005 — Rendre facultative la gare d'attente de Plop-Gare-Logistique
 
-- **Statut :** À valider
+- **Statut :** Terminée
 - **Priorité :** Normale
 - **Dépendances :** [TASK-004](TASK-004-plop-gare-logistique.md)
 - **Dernière mise à jour :** 2026-11-29
@@ -22,7 +22,7 @@ Dans Plop-Gare-Logistique, la gare d'Attente devient facultative : un train y va
 - [x] Sans gare d'Attente : aucun arrêt Attente, train reparti vers le chargement.
 - [x] Sauvegarde créée en 1.0.0 puis chargée en 1.0.1 : arrêt Attente fixe retiré.
 - [x] Chargement sans erreur avec et sans Space Age ; `Test-Mods` et `Test-Docs` réussis.
-- [ ] Comportement validé en jeu par l'utilisateur.
+- [x] Comportement validé en jeu par l'utilisateur.
 
 ## Validation et preuves
 
@@ -37,6 +37,8 @@ Test manuel demandé à l'utilisateur, avec `Plop-Gare-Logistique_1.0.1` :
 1. Partie sans gare d'Attente : un train avec recette fait chargement → déchargement → chargement sans s'arrêter sur « pas de chemin ».
 2. Poser une gare d'Attente : après son prochain déchargement, le train passe par l'Attente (arrêt temporaire dans l'horaire), puis repart.
 3. Charger une sauvegarde où des trains ont été réglés avec la 1.0.0 : leur arrêt `Attente` fixe a disparu.
+
+Clôture le 2026-11-29 : test en jeu validé par l'utilisateur (« Test OK »). Contrôle complet sur l'état final : `Test-Mods` conforme, `Test-Docs` réussi (roadmap non exécutée, profil léger), `factorio.exe --create` réussi avec et sans Space Age. Version du mod : 1.0.1 (`changelog.txt`).
 
 ## Obstacles et reprise
 
