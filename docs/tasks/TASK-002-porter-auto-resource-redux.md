@@ -38,7 +38,7 @@ Test manuel demandé à l'utilisateur, sur une nouvelle partie Factorio 2.1 avec
 8. Requêtes logistiques du personnage servies depuis le stockage ; corbeille vidée vers le stockage.
 9. Combinateur Auto Resource : signaux du stockage sur un fil.
 
-Retour utilisateur du 2026-11-29 : interface affichée dans une partie existante ; plantage « Unknown style logistic_slot_button » au clic sur le bouton qui ouvre la fenêtre des priorités. Correction : styles `slot_button` / `red_slot_button`, choisis par expression conditionnelle et donc absents du premier contrôle statique. Contrôle élargi (styles, sprites `utility/`, types d'éléments) : aucun autre nom inconnu. Banc `--benchmark` non relancé : Factorio était ouvert (verrou d'instance unique). Mod réinstallé dans le dossier de mods de l'utilisateur.
+Retour utilisateur du 2026-11-29 : interface affichée dans une partie existante ; plantage « Unknown style logistic_slot_button » au clic sur le bouton qui ouvre la fenêtre des priorités. Correction : styles `slot_button` / `red_slot_button`, choisis par expression conditionnelle et donc absents du premier contrôle statique. Contrôle élargi (styles, sprites `utility/`, types d'éléments) : aucun autre nom inconnu. Banc `--benchmark` relancé après fermeture du jeu (verrou d'instance unique) : 16/16 sans Space Age, 17/17 avec. Mod réinstallé dans le dossier de mods de l'utilisateur.
 
 ## Obstacles et reprise
 
