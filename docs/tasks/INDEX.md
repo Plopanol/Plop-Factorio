@@ -1,6 +1,6 @@
 # Index des tâches
 
-Statuts : À cadrer, À faire, En cours, Bloquée, À valider, Terminée, Reportée, Abandonnée. La fiche fait foi. Prochain identifiant libre : TASK-004.
+Statuts : À cadrer, À faire, En cours, Bloquée, À valider, Terminée, Reportée, Abandonnée. La fiche fait foi. Prochain identifiant libre : TASK-005.
 
 ## Prochaine tâche
 
@@ -22,6 +22,7 @@ Aucune.
 
 | ID | Titre | Statut | Priorité |
 |---|---|---|---|
+| [TASK-004](TASK-004-plop-gare-logistique.md) | Créer le mod Plop-Gare-Logistique | Terminée | Normale |
 | [TASK-003](TASK-003-plop-usine-complete.md) | Créer le mod Plop-Usine-Complete | Terminée | Normale |
 | [TASK-002](TASK-002-porter-auto-resource-redux.md) | Porter le mod tiers Auto Resource Redux vers Factorio 2.1 | Terminée | Normale |
 | [TASK-001](TASK-001-aligner-modele-publication-mit.md) | Aligner le dépôt sur le modèle commun et le préparer à la publication MIT | Terminée | Haute |
