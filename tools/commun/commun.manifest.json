@@ -2,7 +2,7 @@
   "version": 1,
   "declaration": "socle v6 ; profil leger",
   "blocs": [
-    { "nom": "socle", "sha256": "61c841c4c58bb3f1ce5d0d89359a67a3d297e7eb7e806a2c5fbdfebeae0b0a1b" },
+    { "nom": "socle", "sha256": "0d8e5ada9352e277f48eb429d881fb4b1886d0fb886b816b1542310f2abbae87" },
     { "nom": "profil-leger", "sha256": "ac4ddfc70aefd732d9a2fdaaec8f53c484c0721ce49c3787f4b9e8cc13f6ff0e" }
   ],
   "fichiers": [
