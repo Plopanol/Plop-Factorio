@@ -1,11 +1,14 @@
--- Generates one "flattened" recipe per item: raw materials in, the item out,
--- every intermediate step folded into a single craft for the complete factory.
+-- Generates one "flattened" recipe per item or fluid: raw materials in, the
+-- product out, every intermediate step folded into a single craft for the
+-- complete factory (items) or the complete chemical plant (fluids).
 -- Runs in data-final-fixes so recipes and items from other mods are covered.
 
 local NAME = "plop-usine-complete"
+local CHEMICAL_NAME = "plop-usine-chimique-complete"
 local PREFIX = "plop-uc-"
 local MAX_FLUIDS = 4 -- must match the fluid boxes of prototypes/machine.lua
 local MAX_BATCH = 100
+local MAX_FLUID_BATCH = 1000 -- fluid units are small, a batch needs more of them
 local MAX_AMOUNT = 65535 -- recipe ingredient and result amounts are uint16
 local EPSILON = 1e-6
 local EMPTY_BARREL = "barrel"
@@ -53,8 +56,12 @@ for _, resource in pairs(data.raw.resource or {}) do
     end
   end
 end
+local pumped = {}
 for _, tile in pairs(data.raw.tile or {}) do
-  if tile.fluid then raw[key("fluid", tile.fluid)] = true end
+  if tile.fluid then
+    raw[key("fluid", tile.fluid)] = true
+    pumped[tile.fluid] = true
+  end
 end
 
 -- Unlock depth: 0 when enabled from the start, else depth of the shallowest technology.
@@ -227,10 +234,10 @@ resolve = function(k)
 end
 
 -- Smallest batch giving whole amounts; each entry is { amount, divisor }.
-local function find_batch(entries, max_output)
+local function find_batch(entries, max_batch)
   local largest = 0
   for _, entry in ipairs(entries) do largest = math.max(largest, entry[1] / entry[2]) end
-  local limit = math.min(MAX_BATCH, max_output, math.max(1, math.floor(MAX_AMOUNT / math.max(largest, EPSILON))))
+  local limit = math.min(max_batch, math.max(1, math.floor(MAX_AMOUNT / math.max(largest, EPSILON))))
   for batch = 1, limit do
     local whole = true
     for _, entry in ipairs(entries) do
@@ -240,9 +247,9 @@ local function find_batch(entries, max_output)
         break
       end
     end
-    if whole then return batch, true end
+    if whole then return batch end
   end
-  return 1, false
+  return 1
 end
 
 local function round_up(value)
@@ -261,9 +268,9 @@ local function item_name_of(item)
   }
 end
 
-local function item_icons(item)
-  if item.icons then return table.deepcopy(item.icons) end
-  return { { icon = item.icon, icon_size = item.icon_size } }
+local function icons_of(prototype)
+  if prototype.icons then return table.deepcopy(prototype.icons) end
+  return { { icon = prototype.icon, icon_size = prototype.icon_size } }
 end
 
 local function surface_conditions(cost)
@@ -278,23 +285,53 @@ local function surface_conditions(cost)
   if #list > 0 then return list end
 end
 
+-- Target of a flattened recipe: an item for the complete factory, a fluid
+-- for the complete chemical plant.
+local function item_target(item)
+  return {
+    kind = "item", name = item.name, category = NAME, recipe_name = PREFIX .. item.name,
+    localised_name = item_name_of(item), icons = icons_of(item),
+    subgroup = item.subgroup or "other", order = item.order,
+    max_batch = math.min(MAX_BATCH, item.stack_size or 1),
+  }
+end
+
+local function fluid_target(fluid)
+  return {
+    kind = "fluid", name = fluid.name, category = CHEMICAL_NAME, recipe_name = PREFIX .. "fluid-" .. fluid.name,
+    localised_name = fluid.localised_name or { "fluid-name." .. fluid.name }, icons = icons_of(fluid),
+    subgroup = fluid.subgroup or "fluid", order = fluid.order,
+    max_batch = MAX_FLUID_BATCH,
+  }
+end
+
+local function product_temperature(target, cost)
+  for _, result in pairs(cost.producer.recipe.results) do
+    if result.type == "fluid" and result.name == target.name then return result.temperature end
+  end
+end
+
 -- Vanilla steps run in parallel machines, so the final recipe time, scaled
 -- by a startup setting, stands for the whole chain instead of a sum.
 local TIME_MULTIPLIER = settings.startup["plop-uc-time-multiplier"].value
 
-local function base_recipe(item, cost, batch)
+local function base_recipe(target, cost, batch)
   local top = cost.producer.recipe
   local unit_time = (top.energy_required or 0.5) / cost.producer.amount
+  local product = { type = target.kind, name = target.name, amount = batch }
+  if target.kind == "fluid" then product.temperature = product_temperature(target, cost) end
   return {
     type = "recipe",
-    categories = { NAME },
+    name = target.recipe_name,
+    categories = { target.category },
     enabled = false,
     energy_required = unit_time * batch * TIME_MULTIPLIER,
-    localised_name = item_name_of(item),
-    results = { { type = "item", name = item.name, amount = batch } },
-    main_product = item.name,
-    subgroup = item.subgroup or "other",
-    order = item.order,
+    localised_name = target.localised_name,
+    ingredients = {},
+    results = { product },
+    main_product = target.name,
+    subgroup = target.subgroup,
+    order = target.order,
     allow_productivity = top.allow_productivity,
     maximum_productivity = top.maximum_productivity,
     allow_decomposition = false,
@@ -315,13 +352,11 @@ local function fluid_ingredient(cost, fluid, amount)
   return ingredient
 end
 
-local function fluid_variant(item, cost, raw_keys)
+local function fluid_variant(target, cost, raw_keys)
   local entries = {}
   for _, k in ipairs(raw_keys) do entries[#entries + 1] = { cost.raw[k], 1 } end
-  local batch = find_batch(entries, item.stack_size or 1)
-  local recipe = base_recipe(item, cost, batch)
-  recipe.name = PREFIX .. item.name
-  recipe.ingredients = {}
+  local batch = find_batch(entries, target.max_batch)
+  local recipe = base_recipe(target, cost, batch)
   for _, k in ipairs(raw_keys) do
     local kind, name = split(k)
     local amount = round_up(cost.raw[k] * batch)
@@ -334,38 +369,62 @@ local function fluid_variant(item, cost, raw_keys)
   return recipe
 end
 
-local function barrel_variant(item, cost, raw_keys)
+local function usable_barrel(fluid)
+  local barrel = barrel_of[fluid]
+  if barrel and find_item(barrel.item) then return barrel end
+end
+
+-- Fluids in, and a fluid product out, travel in filled barrels; the empty
+-- barrels freed by the inputs refill the output, the balance goes in or out.
+local function barrel_variant(target, cost, raw_keys)
   local entries = {}
+  local output_barrel
+  if target.kind == "fluid" then
+    output_barrel = usable_barrel(target.name)
+    if not output_barrel then return nil end
+    entries[#entries + 1] = { 1, output_barrel.per_barrel }
+  end
   for _, k in ipairs(raw_keys) do
     local kind, name = split(k)
     if kind == "fluid" then
-      local barrel = barrel_of[name]
-      if not barrel or not find_item(barrel.item) then return nil end
+      local barrel = usable_barrel(name)
+      if not barrel then return nil end
       entries[#entries + 1] = { cost.raw[k], barrel.per_barrel }
     else
       entries[#entries + 1] = { cost.raw[k], 1 }
     end
   end
-  local batch = find_batch(entries, item.stack_size or 1)
-  local recipe = base_recipe(item, cost, batch)
-  recipe.name = PREFIX .. item.name .. "-barrel"
-  recipe.localised_name = { "recipe-name.plop-uc-barrel", item_name_of(item) }
-  recipe.icons = item_icons(item)
+  local batch = find_batch(entries, target.max_batch)
+  if output_barrel and batch < output_barrel.per_barrel then
+    batch = math.ceil(output_barrel.per_barrel)
+  end
+  local recipe = base_recipe(target, cost, batch)
+  recipe.name = target.recipe_name .. "-barrel"
+  recipe.localised_name = { "recipe-name.plop-uc-barrel", target.localised_name }
+  recipe.icons = table.deepcopy(target.icons)
   table.insert(recipe.icons, { icon = BARREL_ICON, icon_size = 64, scale = 0.25, shift = { -8, 8 } })
-  recipe.ingredients = {}
-  local empty = 0
+  local freed = 0
   for _, k in ipairs(raw_keys) do
     local kind, name = split(k)
     if kind == "fluid" then
-      local barrel = barrel_of[name]
-      local count = round_up(cost.raw[k] * batch / barrel.per_barrel)
-      empty = empty + count
-      table.insert(recipe.ingredients, { type = "item", name = barrel.item, amount = count })
+      local count = round_up(cost.raw[k] * batch / barrel_of[name].per_barrel)
+      freed = freed + count
+      table.insert(recipe.ingredients, { type = "item", name = barrel_of[name].item, amount = count })
     else
       table.insert(recipe.ingredients, { type = "item", name = name, amount = round_up(cost.raw[k] * batch) })
     end
   end
-  table.insert(recipe.results, { type = "item", name = EMPTY_BARREL, amount = empty })
+  if output_barrel then
+    local filled = math.floor(batch / output_barrel.per_barrel + EPSILON)
+    recipe.results = { { type = "item", name = output_barrel.item, amount = filled } }
+    recipe.main_product = output_barrel.item
+    freed = freed - filled
+  end
+  if freed > 0 then
+    table.insert(recipe.results, { type = "item", name = EMPTY_BARREL, amount = freed })
+  elseif freed < 0 then
+    table.insert(recipe.ingredients, { type = "item", name = EMPTY_BARREL, amount = -freed })
+  end
   return recipe
 end
 
@@ -381,10 +440,25 @@ end
 local generated, skipped, sources = {}, {}, {}
 local function skip(reason) skipped[reason] = (skipped[reason] or 0) + 1 end
 
-for _, k in ipairs(sorted_keys(producers)) do
+-- Mined fluids still get a recipe when one makes them (sulfuric acid is a
+-- geyser on Vulcanus); fluids pumped from tiles and raw items do not, water
+-- or ores made the long way would clutter the list.
+local function target_of(k)
   local kind, name = split(k)
-  local item = kind == "item" and find_item(name)
-  if item and not raw[k] and not item.hidden and not item.parameter and item.subgroup ~= "barrel" then
+  if kind == "item" then
+    local item = find_item(name)
+    if item and not raw[k] and not item.hidden and not item.parameter and item.subgroup ~= "barrel" then
+      return item_target(item)
+    end
+  elseif kind == "fluid" then
+    local fluid = data.raw.fluid[name]
+    if fluid and not pumped[name] and not fluid.hidden and not fluid.parameter then return fluid_target(fluid) end
+  end
+end
+
+for _, k in ipairs(sorted_keys(producers)) do
+  local target = target_of(k)
+  if target then
     local cost = resolve(k)
     if not cost then
       skip("unreachable")
@@ -406,12 +480,12 @@ for _, k in ipairs(sorted_keys(producers)) do
         sources[recipe.name] = source_list
       end
       if fluids <= MAX_FLUIDS then
-        add(fluid_variant(item, cost, raw_keys))
+        add(fluid_variant(target, cost, raw_keys))
       else
         skip("too-many-fluids")
       end
-      if fluids > 0 then
-        local recipe = barrel_variant(item, cost, raw_keys)
+      if fluids > 0 or target.kind == "fluid" then
+        local recipe = barrel_variant(target, cost, raw_keys)
         if recipe then add(recipe) else skip("no-barrel") end
       end
     end
@@ -421,13 +495,15 @@ end
 -- A crafter only starts when a fluid box holds the whole ingredient amount.
 local largest_fluid = 0
 for _, recipe in ipairs(generated) do
-  for _, ingredient in ipairs(recipe.ingredients) do
-    if ingredient.type == "fluid" then largest_fluid = math.max(largest_fluid, ingredient.amount) end
+  for _, list in ipairs({ recipe.ingredients, recipe.results }) do
+    for _, entry in ipairs(list) do
+      if entry.type == "fluid" then largest_fluid = math.max(largest_fluid, entry.amount) end
+    end
   end
 end
-local machine = data.raw["assembling-machine"][NAME]
-if machine then
-  for _, box in ipairs(machine.fluid_boxes or {}) do
+for _, machine_name in ipairs({ NAME, CHEMICAL_NAME }) do
+  local machine = data.raw["assembling-machine"][machine_name]
+  for _, box in ipairs(machine and machine.fluid_boxes or {}) do
     box.volume = math.max(box.volume or 1000, math.ceil(largest_fluid * 2 / 1000) * 1000)
   end
 end

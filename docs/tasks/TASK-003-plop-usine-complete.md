@@ -22,6 +22,7 @@ Nouveau mod `Plop-Usine-Complete_1.0.0/` : une usine complète 5×5 qui fabrique
 - Recette aplatie débloquée quand l'objet final et tous ses intermédiaires le sont.
 - Recettes rangées dans le groupe et le sous-groupe de l'objet d'origine.
 - Génération en `data-final-fixes`, donc objets des autres mods couverts.
+- Ajout du 2026-11-29 : Usine chimique complète pour les fluides produits (acide sulfurique depuis pétrole brut, eau et minerai de fer), 5×5, vitesse 1,25, 4 entrées et 1 sortie de fluide ; recette 2 usines chimiques + 10 circuits électroniques + 20 plaques d'acier, débloquée avec `oil-processing`. Variante baril : fluides en entrée et en sortie en barils pleins. Fluides pompés sur une tuile exclus comme produits.
 
 ## Critères d'acceptation
 
@@ -50,8 +51,11 @@ Test manuel demandé à l'utilisateur, sur une nouvelle partie avec `Plop-Usine-
 4. Recette circuit électronique, minerais de fer et de cuivre : circuits produits.
 5. Après la recherche du pétrole : recette plastique avec pétrole brut par tuyau, puis variante « (barils) » avec barils pleins, barils vides en sortie.
 6. Une recette aplatie absente avant la recherche de toute sa chaîne apparaît ensuite.
+7. Après Traitement du pétrole : fabriquer et poser l'Usine chimique complète ; recette acide sulfurique avec pétrole brut et eau par tuyau, minerai de fer par bras : l'acide sort au sud ; variante « (barils) » : barils d'acide et barils vides en sortie.
 
 Premier retour utilisateur (2026-11-29) : noms de recettes affichés « Unknown key: recipe-name.plop-uc-… » ; temps trop longs (somme des étapes). Corrections : nom localisé de l'objet posé sur chaque recette (Factorio ne reprend pas celui du `main_product`, Patch-fr hors de cause) ; temps = recette d'origine × option `plop-uc-time-multiplier` (2 par défaut). Relancé avec et sans Space Age : `--create` réussi (263 et 368 recettes), barre d'acier 32 s, circuits ×2 en 2 s, plastique ×18 en 18 s ; banc `--benchmark` 3/3 réussi (acier, panneaux solaires avec 80 minerais de fer en entrée, plastique en barils). Mod réinstallé dans le dossier de mods de l'utilisateur.
+
+Second retour (2026-11-29) : il manque une usine chimique complète pour les fluides. Ajoutée ; relancé avec et sans Space Age : `--create` réussi (274 et 385 recettes) ; acide sulfurique = 500 pétrole brut + 525 eau + 3 minerais de fer → 150 en 6 s ; variante baril = 20 barils de pétrole brut + 21 barils d'eau + 6 minerais de fer → 6 barils d'acide + 35 barils vides ; banc `--benchmark` 4/4 réussi (dont l'usine chimique complète en barils). Avec Space Age, l'huile lourde est pompée sur Fulgora : elle compte comme matière première et n'a pas de recette aplatie.
 
 ## Obstacles et reprise
 
