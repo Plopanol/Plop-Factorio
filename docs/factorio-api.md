@@ -32,6 +32,8 @@ Relevés en portant Auto Resource Redux (Factorio 2.1.25) :
 
 Lire un champ absent d'un objet Lua (`LuaItemPrototype`, `LuaFluidPrototype`…) lève une erreur au lieu de rendre `nil` : `(proto or {}).champ` ne protège que du prototype absent.
 
+Une recette dont le nom diffère de celui de son produit n'hérite pas du nom localisé de son `main_product` : elle affiche « Unknown key: recipe-name.… ». Lui donner un `localised_name`, par exemple `{"?", {"item-name.X"}, {"entity-name.X"}, "X"}` (relevé en écrivant Plop-Usine-Complete).
+
 La documentation JSON de l'API installée (`doc-html/runtime-api.json`, `prototype-api.json` du dossier du jeu) correspond exactement à la version locale : la consulter avant d'utiliser un membre.
 
 ## Changements 2.0 relevés dans Auto Resource Redux

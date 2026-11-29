@@ -1,0 +1,9 @@
+{
+  "name": "Plop-Usine-Complete",
+  "version": "1.0.0",
+  "title": "Usine complète",
+  "author": "Plopanol",
+  "factorio_version": "2.1",
+  "description": "Usine 5x5 qui fabrique n'importe quel objet directement à partir des matières premières, en enchaînant elle-même les intermédiaires.",
+  "dependencies": ["base", "? space-age"]
+}
