@@ -2,10 +2,10 @@
 
 Ce fichier fait foi pour tout le dépôt ; `CLAUDE.md` l'importe et n'ajoute rien.
 
-<!-- commun: socle v6 ; profil leger -->
+<!-- commun: socle v7 ; profil leger -->
 
-<!-- socle:debut v6 -->
-## Socle commun Plop (v6)
+<!-- socle:debut v7 -->
+## Socle commun Plop (v7)
 
 Bloc recopié à l'identique depuis `../_modele-projet/SOCLE-COMMUN.md` ; ne pas le modifier dans un projet, parce que la synchronisation suivante l'écraserait. Une contradiction entre une règle du projet et le socle se tranche une fois, par l'utilisateur, jamais par l'agent : l'inscrire dans `docs/QUESTIONS.md`.
 
@@ -21,7 +21,7 @@ Bloc recopié à l'identique depuis `../_modele-projet/SOCLE-COMMUN.md` ; ne pas
 
 ### Déclaration et profils
 
-- La ligne placée sous le titre d'`AGENTS.md`, par exemple `<!-- commun: socle v6 ; profil complet ; langages rust slint ; modules livrable actifs -->`, déclare les blocs communs ; `Sync-Commun.ps1` les recopie ou les contrôle, avec `CLAUDE.md`, les skills, la configuration commune et les outils communs (`tools/commun/`). Ne pas modifier un bloc balisé à la main, parce que la copie suivante l'écraserait.
+- La ligne placée sous le titre d'`AGENTS.md`, par exemple `<!-- commun: socle v7 ; profil complet ; langages rust slint ; modules livrable actifs -->`, déclare les blocs communs ; `Sync-Commun.ps1` les recopie ou les contrôle, avec `CLAUDE.md`, les skills, la configuration commune et les outils communs (`tools/commun/`). Ne pas modifier un bloc balisé à la main, parce que la copie suivante l'écraserait.
 - Le profil, `léger` ou `complet`, se déclare sur cette ligne ; son module fixe ce qui distingue les deux. Les registres sont présents dans les deux profils.
 - `## Projet` contient obligatoirement le champ `Version : <fichier>`, source unique de la version, parce que livrable, changelog et clôture la lisent au même endroit.
 
@@ -125,7 +125,7 @@ Pour tout agent qui en délègue un autre, parce qu'un sous-agent repart à froi
 - Répondre de façon concise, sans politesse ni préambule ; après une modification, rendre compte du résultat, des fichiers touchés et des contrôles passés, échoués et non exécutés, en signalant hypothèses et blocages, parce que l'utilisateur décide sur ce compte rendu.
 <!-- socle:fin -->
 
-<!-- profil-leger:debut v6 -->
+<!-- profil-leger:debut v7 -->
 ## Profil léger (commun)
 
 Pour un petit projet : une seule phase, peu de couches, des tâches qui tiennent en une session.
