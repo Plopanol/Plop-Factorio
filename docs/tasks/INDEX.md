@@ -1,6 +1,6 @@
 # Index des tâches
 
-Statuts : À cadrer, À faire, En cours, Bloquée, À valider, Terminée, Reportée, Abandonnée. La fiche fait foi. Prochain identifiant libre : TASK-002.
+Statuts : À cadrer, À faire, En cours, Bloquée, À valider, Terminée, Reportée, Abandonnée. La fiche fait foi. Prochain identifiant libre : TASK-003.
 
 ## Prochaine tâche
 
@@ -8,7 +8,9 @@ Aucune tâche planifiée.
 
 ## Actives
 
-Aucune.
+| ID | Titre | Statut | Priorité |
+|---|---|---|---|
+| [TASK-002](TASK-002-porter-auto-resource-redux.md) | Porter le mod tiers Auto Resource Redux vers Factorio 2.1 | À valider | Normale |
 
 ## À faire
 

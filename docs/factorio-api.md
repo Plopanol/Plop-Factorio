@@ -18,6 +18,39 @@ Documentation officielle, citée par lien pour rester à jour ([ADR-002](adr/ADR
 
 `LuaGroup` remplacé par `LuaItemGroup` / `LuaItemSubGroup`, recettes avec un tableau `categories`, limites de température des générateurs modifiées.
 
+Relevés en portant Auto Resource Redux (Factorio 2.1.25) :
+
+| Avant | Factorio 2.1 |
+|---|---|
+| `entity.fluidbox[i]`, `fluidbox.get_capacity(i)` | `LuaFluidBox` supprimé : `entity.fluids_count`, `get_fluid(i)`, `set_fluid(i, fluid)`, `clear_fluid(i)`, `get_fluid_capacity(i)`, `get_fluid_filter(i)`, `get_fluid_box_prototype(i)` |
+| `recipe.category` | `recipe.categories` (tableau) ou `recipe.has_category(name)` |
+| `defines.inventory.assembling_machine_input` / `_output` | `defines.inventory.crafter_input` / `crafter_output` |
+| `defines.relative_gui_type.storage_tank_gui` | Supprimé |
+| `LuaItemPrototype.default_request_amount` | Supprimé |
+| Sélection `blueprint` sans mode de tuiles | Erreur au chargement, sauf `ignore_cannot_select_tiles = true` dans `select` / `alt_select` |
+| `logistic-container.animation` | `robot_door`, joué seulement au passage des robots ; `picture` pour une image fixe |
+
+Lire un champ absent d'un objet Lua (`LuaItemPrototype`, `LuaFluidPrototype`…) lève une erreur au lieu de rendre `nil` : `(proto or {}).champ` ne protège que du prototype absent.
+
+La documentation JSON de l'API installée (`doc-html/runtime-api.json`, `prototype-api.json` du dossier du jeu) correspond exactement à la version locale : la consulter avant d'utiliser un membre.
+
+## Changements 2.0 relevés dans Auto Resource Redux
+
+| Factorio 1.x | Factorio 2.0 |
+|---|---|
+| `inventory.get_contents()` dictionnaire nom → nombre | Tableau de `{ name, quality, count }` |
+| `entity.request_slot_count`, `get_request_slot(i)` | `entity.get_requester_point().filters` (sections logistiques fusionnées) |
+| `control_behavior.parameters` du combinateur constant | Sections : `get_section(i).filters`, `add_section()`, 1000 filtres par section |
+| `rendering.draw_sprite(...)` rend un identifiant, `rendering.destroy(id)` | Rend un `LuaRenderObject` (`obj.destroy()`) ; `target = { entity = e, offset = v }` remplace `target_offset` |
+| `entity.previous_recipe` prototype | Paire `{ name, quality }` |
+| `item.fuel_category`, `item.get_ammo_type().category` | `item.fuel_categories` (tableau), `item.ammo_category.name` (objets `ammo` seulement) |
+| `entity_prototype.max_energy_usage` | `get_max_energy_usage()` |
+| Sélection : `selection_mode`, `selection_color`… | `select = { mode, border_color, cursor_box_type, entity_filters }`, idem `alt_select` |
+| `collision_mask = { "item-layer" }`, `flags = { "hidden" }`, `result =` | `collision_mask = { layers = { item = true } }`, `hidden = true`, `results = { { type, name, amount } }` |
+| `fluid_box.base_area`, `height`, `base_level` | `fluid_box.volume` ; `pipe_connections` avec `direction` |
+| Styles `inner_frame_in_outer_frame`, `logistics_slot_table`, `logistic_gui_tabbed_pane`… | Supprimés : `frame`, `slot_table`, `tabbed_pane`… (vérifier dans `data/core/prototypes/style.lua`) |
+| `on_player_setup_blueprint` via `player.blueprint_to_setup` | `event.stack` ou `event.record` |
+
 ## Changements d'API Factorio 2.0
 
 | Factorio 1.x | Factorio 2.0 |
