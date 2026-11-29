@@ -1,6 +1,6 @@
 # TASK-002 — Porter le mod tiers Auto Resource Redux vers Factorio 2.1
 
-- **Statut :** À valider
+- **Statut :** Terminée
 - **Priorité :** Normale
 - **Dépendances :** aucune
 - **Dernière mise à jour :** 2026-11-29
@@ -15,7 +15,7 @@ Le mod tiers [Auto Resource Redux](https://github.com/udf/factorio-auto-resource
 - [x] Dépendances optionnelles vérifiées : `space-exploration` et `SchallRecipeScaling` ne sont pas utilisées dans le code ; `gvv` et `nullius` sont gardés.
 - [x] Étape data chargée sans erreur, avec et sans Space Age.
 - [x] Étape control : machines gérées alimentées et vidées par le stockage sur une partie de test automatisée.
-- [ ] Interface et outils validés en jeu par l'utilisateur (liste ci-dessous).
+- [x] Interface et outils validés en jeu par l'utilisateur (liste ci-dessous).
 
 ## Validation et preuves
 
@@ -41,6 +41,8 @@ Test manuel demandé à l'utilisateur, sur une nouvelle partie Factorio 2.1 avec
 Retour utilisateur du 2026-11-29 : interface affichée dans une partie existante ; plantage « Unknown style logistic_slot_button » au clic sur le bouton qui ouvre la fenêtre des priorités. Correction : styles `slot_button` / `red_slot_button`, choisis par expression conditionnelle et donc absents du premier contrôle statique. Contrôle élargi (styles, sprites `utility/`, types d'éléments) : aucun autre nom inconnu. Banc `--benchmark` relancé après fermeture du jeu (verrou d'instance unique) : 16/16 sans Space Age, 17/17 avec. Mod réinstallé dans le dossier de mods de l'utilisateur.
 
 Second retour : fenêtre des priorités ouverte mais vide. Cause : le style 2.x `scroll_pane`, qui remplace `logistic_gui_scroll_pane`, ne fixe pas de hauteur et la zone se réduit à zéro. Correction : hauteur bornée de 300 à 600 px. Banc relancé : 16/16 et 17/17 ; mod réinstallé. Confirmé par l'utilisateur le 2026-11-29 : les lignes s'affichent (étapes 1, 2 et 5 validées).
+
+Clôture le 2026-11-29 sur décision de l'utilisateur, après validation en jeu de l'interface et de la fenêtre des priorités. Les étapes 3, 4 et 6 à 9 n'ont pas fait l'objet d'un retour détaillé. Contrôle complet sur l'état final : `Test-Mods` conforme (6 mods), `Test-Docs` réussi, `factorio.exe --create` réussi avec et sans Space Age.
 
 ## Obstacles et reprise
 
