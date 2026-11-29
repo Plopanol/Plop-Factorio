@@ -17,7 +17,8 @@ Au chargement du jeu (`data-final-fixes`, donc après les autres mods), le mod g
 - **Choix des intermédiaires** : à chaque étape, la recette débloquée le plus tôt dans l'arbre technologique (profondeur de la technologie, 0 si disponible dès le départ) ; à égalité, celle qui porte le nom de l'objet.
 - **Exclues** : recettes cachées, à résultat aléatoire, en boucle (un produit aussi consommé), de recyclage, de remplissage et de vidage de barils.
 - **Sous-produits** perdus : seul l'objet voulu sort.
-- **Temps** : somme des temps de toutes les étapes, à vitesse 1.
+- **Temps** : temps de la recette d'origine de l'objet × un multiplicateur (option de démarrage, 2 par défaut) ; les étapes intermédiaires ne s'ajoutent pas, puisqu'en jeu elles tournent en parallèle dans d'autres machines.
+- **Nom** : celui de l'objet ; « (barils) » est ajouté pour la variante en barils.
 - **Lot** : le plus petit nombre d'objets qui rend toutes les quantités entières (100 au plus, une pile au plus). Par exemple, plastique : 400 pétrole brut + 9 charbon → 18 plastiques.
 - **Variante baril** `plop-uc-<objet>-barrel` : si la recette consomme des fluides et qu'ils ont tous un baril, une seconde recette les prend en barils pleins et rend les barils vides.
 - **Conditions de surface** : intersection de celles des étapes.
@@ -25,13 +26,19 @@ Au chargement du jeu (`data-final-fixes`, donc après les autres mods), le mod g
 
 Recettes ignorées, avec leur nombre écrit dans `factorio-current.log` : plus de 4 fluides distincts (la variante baril reste générée si elle existe), une quantité supérieure à 65535, ou un objet impossible à atteindre sans boucle.
 
+## Option de démarrage
+
+| Option | Défaut | Valeurs |
+|---|---|---|
+| Multiplicateur du temps de fabrication | 2 | 0,1 à 100 |
+
 ## Déblocage
 
 Une recette aplatie devient disponible quand toutes les recettes de sa chaîne sont débloquées pour la force. `control.lua` le vérifie à chaque recherche terminée ou annulée, à la création ou réinitialisation d'une force et au chargement d'une partie.
 
 ## Limites connues
 
-- Les objets complexes demandent de très grandes quantités et un temps très long, par exemple plusieurs heures pour un réacteur nucléaire.
+- Les objets complexes demandent de très grandes quantités de matières premières.
 - Les réservoirs de la machine sont dimensionnés pour la plus grande quantité de fluide demandée par une recette, ce qui peut faire de gros volumes.
 - Une recette débloquée par un autre moyen qu'une technologie (script d'un autre mod) n'est prise en compte qu'à la recherche suivante.
 

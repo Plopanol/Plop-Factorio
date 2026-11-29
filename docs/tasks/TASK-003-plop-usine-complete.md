@@ -18,7 +18,7 @@ Nouveau mod `Plop-Usine-Complete_1.0.0/` : une usine complète 5×5 qui fabrique
 - Une seule recette aplatie par objet : à chaque étape, la recette de l'intermédiaire débloquée le plus tôt dans l'arbre technologique.
 - Exclues : recettes à résultat aléatoire, boucles, recyclage, remplissage et vidage de barils.
 - Sous-produits perdus : seul le produit voulu sort (plus les barils vides).
-- Temps de fabrication : somme des temps de toutes les étapes, à vitesse 1.
+- Temps de fabrication : temps de la recette d'origine de l'objet × un multiplicateur réglable (option de démarrage, 2 par défaut), arbitré le 2026-11-29 après le premier test en jeu (la somme des étapes donnait des temps excessifs).
 - Recette aplatie débloquée quand l'objet final et tous ses intermédiaires le sont.
 - Recettes rangées dans le groupe et le sous-groupe de l'objet d'origine.
 - Génération en `data-final-fixes`, donc objets des autres mods couverts.
@@ -50,6 +50,8 @@ Test manuel demandé à l'utilisateur, sur une nouvelle partie avec `Plop-Usine-
 4. Recette circuit électronique, minerais de fer et de cuivre : circuits produits.
 5. Après la recherche du pétrole : recette plastique avec pétrole brut par tuyau, puis variante « (barils) » avec barils pleins, barils vides en sortie.
 6. Une recette aplatie absente avant la recherche de toute sa chaîne apparaît ensuite.
+
+Premier retour utilisateur (2026-11-29) : noms de recettes affichés « Unknown key: recipe-name.plop-uc-… » ; temps trop longs (somme des étapes). Corrections : nom localisé de l'objet posé sur chaque recette (Factorio ne reprend pas celui du `main_product`, Patch-fr hors de cause) ; temps = recette d'origine × option `plop-uc-time-multiplier` (2 par défaut). Relancé avec et sans Space Age : `--create` réussi (263 et 368 recettes), barre d'acier 32 s, circuits ×2 en 2 s, plastique ×18 en 18 s ; banc `--benchmark` 3/3 réussi (acier, panneaux solaires avec 80 minerais de fer en entrée, plastique en barils). Mod réinstallé dans le dossier de mods de l'utilisateur.
 
 ## Obstacles et reprise
 

@@ -155,10 +155,10 @@ for k, list in pairs(producers) do
   end)
 end
 
--- Cost of one unit: raw amounts, cumulated time at speed 1, source recipes,
+-- Cost of one unit: raw amounts, source recipes,
 -- surface conditions and temperature limits on raw fluids. Nil when unreachable.
 local function new_cost()
-  return { raw = {}, time = 0, sources = {}, conditions = {}, temperatures = {} }
+  return { raw = {}, sources = {}, conditions = {}, temperatures = {} }
 end
 
 local function narrow(ranges, name, low, high)
@@ -170,7 +170,6 @@ end
 
 local function merge(into, cost, factor)
   for k, amount in pairs(cost.raw) do into.raw[k] = (into.raw[k] or 0) + amount * factor end
-  into.time = into.time + cost.time * factor
   for source in pairs(cost.sources) do into.sources[source] = true end
   for property, range in pairs(cost.conditions) do
     if not narrow(into.conditions, property, range.min, range.max) then return false end
@@ -188,7 +187,6 @@ local function try_producer(producer)
   local recipe = producer.recipe
   local per_unit = 1 / producer.amount
   local cost = new_cost()
-  cost.time = (recipe.energy_required or 0.5) * per_unit
   cost.sources[recipe.name] = true
   for _, condition in pairs(recipe.surface_conditions or {}) do
     if not narrow(cost.conditions, condition.property, condition.min, condition.max) then return nil end
@@ -280,13 +278,19 @@ local function surface_conditions(cost)
   if #list > 0 then return list end
 end
 
+-- Vanilla steps run in parallel machines, so the final recipe time, scaled
+-- by a startup setting, stands for the whole chain instead of a sum.
+local TIME_MULTIPLIER = settings.startup["plop-uc-time-multiplier"].value
+
 local function base_recipe(item, cost, batch)
   local top = cost.producer.recipe
+  local unit_time = (top.energy_required or 0.5) / cost.producer.amount
   return {
     type = "recipe",
     categories = { NAME },
     enabled = false,
-    energy_required = cost.time * batch,
+    energy_required = unit_time * batch * TIME_MULTIPLIER,
+    localised_name = item_name_of(item),
     results = { { type = "item", name = item.name, amount = batch } },
     main_product = item.name,
     subgroup = item.subgroup or "other",

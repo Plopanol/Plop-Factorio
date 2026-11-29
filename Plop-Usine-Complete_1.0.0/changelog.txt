@@ -5,3 +5,4 @@ Date: 2026-11-29
     - Complete factory: 5x5 crafter that builds any item directly from raw materials.
     - One flattened recipe per item, generated at load time, with a barrel variant for fluid ingredients.
     - Flattened recipes unlock once every recipe of their chain is researched.
+    - Crafting time = original recipe time x startup setting (default 2).
