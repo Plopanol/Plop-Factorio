@@ -8,9 +8,7 @@ Aucune tâche planifiée.
 
 ## Actives
 
-| ID | Titre | Statut | Priorité |
-|---|---|---|---|
-| [TASK-003](TASK-003-plop-usine-complete.md) | Créer le mod Plop-Usine-Complete | À valider | Normale |
+Aucune.
 
 ## À faire
 
@@ -24,5 +22,6 @@ Aucune.
 
 | ID | Titre | Statut | Priorité |
 |---|---|---|---|
+| [TASK-003](TASK-003-plop-usine-complete.md) | Créer le mod Plop-Usine-Complete | Terminée | Normale |
 | [TASK-002](TASK-002-porter-auto-resource-redux.md) | Porter le mod tiers Auto Resource Redux vers Factorio 2.1 | Terminée | Normale |
 | [TASK-001](TASK-001-aligner-modele-publication-mit.md) | Aligner le dépôt sur le modèle commun et le préparer à la publication MIT | Terminée | Haute |

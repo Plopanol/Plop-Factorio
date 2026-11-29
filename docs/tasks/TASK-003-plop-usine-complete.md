@@ -1,6 +1,6 @@
 # TASK-003 — Créer le mod Plop-Usine-Complete
 
-- **Statut :** À valider
+- **Statut :** Terminée
 - **Priorité :** Normale
 - **Dépendances :** aucune
 - **Dernière mise à jour :** 2026-11-29
@@ -30,7 +30,7 @@ Nouveau mod `Plop-Usine-Complete_1.0.0/` : une usine complète 5×5 qui fabrique
 - [x] Machine 5×5 posable, alimentée, avec quatre entrées de fluide (les produits sont des objets).
 - [x] Recettes aplaties exactes sur les exemples : barre d'acier depuis le minerai de fer, circuit électronique depuis les minerais de fer et de cuivre, plastique depuis pétrole brut et charbon (variante fluide et variante baril).
 - [x] Étape data chargée sans erreur, avec et sans Space Age (`factorio.exe --create`).
-- [ ] Machine et recettes validées en jeu par l'utilisateur.
+- [x] Machine et recettes validées en jeu par l'utilisateur.
 
 ## Validation et preuves
 
@@ -57,6 +57,8 @@ Premier retour utilisateur (2026-11-29) : noms de recettes affichés « Unknown 
 
 Second retour (2026-11-29) : il manque une usine chimique complète pour les fluides. Ajoutée ; relancé avec et sans Space Age : `--create` réussi (274 et 385 recettes) ; acide sulfurique = 500 pétrole brut + 525 eau + 3 minerais de fer → 150 en 6 s ; variante baril = 20 barils de pétrole brut + 21 barils d'eau + 6 minerais de fer → 6 barils d'acide + 35 barils vides ; banc `--benchmark` 4/4 réussi (dont l'usine chimique complète en barils). Avec Space Age, l'huile lourde est pompée sur Fulgora : elle compte comme matière première et n'a pas de recette aplatie.
 
+Clôture le 2026-11-29 : test en jeu des deux usines validé par l'utilisateur (« Test OK »). Contrôle complet sur l'état final : `Test-Mods` conforme (7 mods), `Test-Docs` réussi (roadmap non exécutée, profil léger), `factorio.exe --create` réussi sans Space Age (274 recettes) et avec Space Age, Quality et Elevated Rails (385 recettes). Version du mod : 1.0.0 (première version, `changelog.txt`).
+
 ## Obstacles et reprise
 
-Hypothèse à confirmer : « débloquée le plus tôt » se mesure par la profondeur de la technologie qui débloque la recette dans l'arbre (0 pour une recette disponible dès le départ) ; à égalité, la recette qui porte le nom de l'objet l'emporte.
+Hypothèse retenue, non contestée au test : « débloquée le plus tôt » se mesure par la profondeur de la technologie qui débloque la recette dans l'arbre (0 pour une recette disponible dès le départ) ; à égalité, la recette qui porte le nom de l'objet l'emporte.
