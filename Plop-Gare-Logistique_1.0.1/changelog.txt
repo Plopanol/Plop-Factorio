@@ -1,4 +1,11 @@
 ---------------------------------------------------------------------------------------------------
+Version: 1.0.1
+Date: 2026-11-29
+  Changes:
+    - Depot station is optional: added as a temporary stop after unloading only when one exists.
+    - Trains no longer get stuck with no path when no depot station exists.
+    - Permanent depot stops written by 1.0.0 are removed on load.
+---------------------------------------------------------------------------------------------------
 Version: 1.0.0
 Date: 2026-11-29
   Features:
