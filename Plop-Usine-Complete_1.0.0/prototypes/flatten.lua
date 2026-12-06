@@ -375,7 +375,7 @@ local function usable_barrel(fluid)
 end
 
 -- Fluids in, and a fluid product out, travel in filled barrels; the empty
--- barrels freed by the inputs refill the output, the balance goes in or out.
+-- barrels freed by the inputs refill the output, and any surplus is discarded.
 local function barrel_variant(target, cost, raw_keys)
   local entries = {}
   local output_barrel
@@ -420,9 +420,7 @@ local function barrel_variant(target, cost, raw_keys)
     recipe.main_product = output_barrel.item
     freed = freed - filled
   end
-  if freed > 0 then
-    table.insert(recipe.results, { type = "item", name = EMPTY_BARREL, amount = freed })
-  elseif freed < 0 then
+  if freed < 0 then
     table.insert(recipe.ingredients, { type = "item", name = EMPTY_BARREL, amount = -freed })
   end
   return recipe

@@ -32,7 +32,7 @@ Au chargement du jeu (`data-final-fixes`, donc après les autres mods), le mod g
 - **Lot** : le plus petit nombre d'objets qui rend toutes les quantités entières (100 au plus, une pile au plus). Par exemple, plastique : 400 pétrole brut + 9 charbon → 18 plastiques.
 - **Fluides produits** : tout fluide qu'une recette fabrique, y compris un fluide de gisement (acide sulfurique de Vulcanus), sauf ceux qu'on pompe sur une tuile (eau, lave, huile lourde de Fulgora…).
 - **Lot d'un fluide** : jusqu'à 1000 unités, pour garder des quantités entières (acide sulfurique : 150 par lot).
-- **Variante baril** `…-barrel` : si les fluides consommés, et le fluide produit, ont tous un baril, une seconde recette les fait entrer et sortir en barils pleins. Les barils vides libérés par les entrées servent à remplir la sortie ; le reste sort, ou le manque entre en barils vides.
+- **Variante baril** `…-barrel` : si les fluides consommés, et le fluide produit, ont tous un baril, une seconde recette les fait entrer et sortir en barils pleins. Les barils vides libérés par les entrées servent à remplir la sortie. Tout surplus est consommé et tout manque est fourni en barils vides.
 - **Conditions de surface** : intersection de celles des étapes.
 - Productivité autorisée si la recette finale d'origine l'autorise.
 
