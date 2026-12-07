@@ -4,6 +4,7 @@
 - **Priorité :** Normale
 - **Dépendances :** [TASK-004](TASK-004-plop-gare-logistique.md)
 - **Dernière mise à jour :** 2026-11-29
+- **Tag :** Legacy
 
 ## Résultat attendu
 

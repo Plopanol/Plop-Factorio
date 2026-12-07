@@ -4,6 +4,7 @@
 - **Priorité :** Haute
 - **Dépendances :** aucune
 - **Dernière mise à jour :** 2026-11-23
+- **Tag :** Legacy
 
 ## Résultat attendu
 
