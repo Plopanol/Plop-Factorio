@@ -439,8 +439,8 @@ local generated, skipped, sources = {}, {}, {}
 local function skip(reason) skipped[reason] = (skipped[reason] or 0) + 1 end
 
 -- Mined fluids still get a recipe when one makes them (sulfuric acid is a
--- geyser on Vulcanus); fluids pumped from tiles and raw items do not, water
--- or ores made the long way would clutter the list.
+-- geyser on Vulcanus). Heavy oil is also craftable despite its Fulgora ocean;
+-- other pumped fluids and raw items would clutter the list.
 local function target_of(k)
   local kind, name = split(k)
   if kind == "item" then
@@ -450,7 +450,9 @@ local function target_of(k)
     end
   elseif kind == "fluid" then
     local fluid = data.raw.fluid[name]
-    if fluid and not pumped[name] and not fluid.hidden and not fluid.parameter then return fluid_target(fluid) end
+    if fluid and (not pumped[name] or name == "heavy-oil") and not fluid.hidden and not fluid.parameter then
+      return fluid_target(fluid)
+    end
   end
 end
 

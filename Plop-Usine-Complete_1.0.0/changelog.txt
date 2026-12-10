@@ -7,3 +7,5 @@ Date: 2026-11-29
     - Flattened recipes unlock once every recipe of their chain is researched.
     - Crafting time = original recipe time x startup setting (default 2).
     - Complete chemical plant: 5x5 machine producing any crafted fluid from raw materials, with a barrel variant in and out.
+  Bugfixes:
+    - Generate heavy oil recipes when Space Age is enabled.
