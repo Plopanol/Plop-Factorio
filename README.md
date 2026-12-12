@@ -2,6 +2,10 @@
 
 Dépôt de développement de mods Factorio 2.1 de Plopanol (`Plop-*`).
 
+## Projet
+
+- Finalité : Dépôt de développement des mods Factorio 2.1 de Plopanol (`Plop-*`) : moniteur de circuit, curseurs de ressources, icônes de blueprint, gares logistiques et usines complètes.
+
 ## Contenu
 
 | Dossier | Description |

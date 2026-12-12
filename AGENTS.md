@@ -124,7 +124,6 @@ Pour un petit projet : une seule phase, peu de couches, des tâches qui tiennent
 
 ## Projet
 
-- Finalité : recueil de mods Factorio de Plopanol (`Plop-*`) publié sur GitHub ; mods tiers adaptés localement dans `third-party/`, non publiés ([ADR-001](docs/adr/ADR-001-mods-tiers-non-publies.md)).
 - Stack et cibles : Lua (API Factorio), `info.json`, locales `.cfg` ; Factorio 2.1, avec ou sans Space Age.
 - Version : `info.json` de chaque mod ; pas de version de dépôt, chaque mod évolue seul.
 - Agent principal : Codex ; l'autre agent seulement en relecture ou en secours ([ADR-031](../_modele-projet/docs/adr/ADR-031-un-agent-principal-par-projet.md)).
