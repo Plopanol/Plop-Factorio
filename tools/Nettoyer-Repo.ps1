@@ -14,7 +14,7 @@ param([switch]$Execute)
 
 $ErrorActionPreference = 'Stop'
 
-$cibles = @()
+$cibles = @('.tmp')
 $protege = @()
 # Deeper "data" folders belong to build tools (Flutter assets, crate outputs), not to the user.
 $profondeurProtection = 2

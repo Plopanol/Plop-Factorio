@@ -9,7 +9,7 @@ Script : `tools/Nettoyer-Repo.ps1`, limité à la racine Git courante. Sans opti
 
 Cibles :
 
-- aucune : les mods Lua ne se compilent pas. Le script ne fait qu'un inventaire vide ; y ajouter une cible si un outil de construction apparaît.
+- `.tmp` (fichiers temporaires des tests et des agents) ; aucune sortie de compilation, les mods Lua ne se compilent pas : y ajouter une cible si un outil de construction apparaît.
 
 Hors périmètre : `livrable/`, `third-party/`, dossiers des mods, `.verif/`.
 
