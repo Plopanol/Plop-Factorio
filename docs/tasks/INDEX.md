@@ -1,10 +1,10 @@
 # Index des tâches
 
-Statuts : À cadrer, À faire, En cours, Bloquée, À valider, Terminée, Reportée, Abandonnée. La fiche fait foi. Prochain identifiant libre : TASK-006.
+Statuts : À cadrer, À faire, En cours, Bloquée, À valider, Terminée, Reportée, Abandonnée. La fiche fait foi. Prochain identifiant libre : TASK-007.
 
 ## Prochaine tâche
 
-Aucune tâche planifiée.
+[TASK-006](TASK-006-adapter-la-distribution-a-la-convention.md)
 
 ## Actives
 
@@ -12,7 +12,9 @@ Aucune.
 
 ## À faire
 
-Aucune.
+| ID | Titre | Statut | Priorité |
+|---|---|---|---|
+| [TASK-006](TASK-006-adapter-la-distribution-a-la-convention.md) | Adapter la distribution à la convention commune | À faire | Normale |
 
 ## Reportées
 
