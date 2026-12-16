@@ -3,6 +3,7 @@
 Ce fichier fait foi pour tout le dépôt ; `CLAUDE.md` l'importe et n'ajoute rien.
 
 <!-- commun: socle v8 ; profil leger -->
+<!-- commun-ecart: .agents/skills/nettoyer-repo/SKILL.md — nettoyage adapté aux outils de compilation du projet -->
 
 <!-- socle:debut v8 -->
 ## Socle commun Plop (v8)
